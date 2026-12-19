@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menu — Stanforde Laze</title>
+  <meta name="description" content="Browse the full Stanforde Laze menu." />
+  <link rel="stylesheet" href="styles/menu-images.css" />
+  <script>const MENU_IMAGES = ["page-001.jpg","page-002.jpg", "page-003.jpg", "page-004.jpg", "page-005.jpg", "page-006.jpg", "page-007.jpg", "page-008.jpg", "page-009.jpg", "page-010.jpg", "page-011.jpg", "page-012.jpg", "page-013.jpg", "page-014.jpg"];</script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand">Stanforde Laze</a>
+    <nav><a href="index.html#menu">Back</a></nav>
+  </header>
+  <main id="menu" class="menu-flow" aria-label="Menu">
+    <noscript><p>Please enable JavaScript to view the menu.</p></noscript>
+  </main>
+  <footer class="site-footer">
+    <small>&copy; <span id="year"></span> Stanforde Laze. All rights reserved.</small>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const container = document.getElementById('menu');
+    MENU_IMAGES.forEach((name, idx) => {
+      const img = new Image();
+      img.src = 'assets/menu_pages/' + name;
+      img.alt = 'Menu page ' + (idx+1);
+      container.appendChild(img);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* Root theme */
+:root{
+  --bg: #000;
+  --accent: #e9c68b;
+  /* Hotspot positioning as % of viewport.
+     Tweak these four values until the hotspot sits exactly over the MENU label on your poster image. */
+  --hotspot-bottom: 7vh;   /* distance from bottom */
+  --hotspot-width: 38vw;
+  --hotspot-height: 8vh;
+}
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#fff}
+
+/* Landing poster */
+.poster{
+  position:relative;
+  height:100dvh;
+  background:url('../assets/ima3.jpeg') center / cover no-repeat var(--bg);
+  display:grid;
+  place-items:end center;
+  padding-bottom:clamp(24px, 6vh, 64px);
+}
+
+/* Visible call-to-action button (useful if your poster image has no button baked in) */
+.cta{
+  text-decoration:none;
+  border:2px solid var(--accent);
+  padding:0.75rem 2.25rem;
+  border-radius:999px;
+  letter-spacing:.12em;
+  font-weight:700;
+  display:inline-block;
+  backdrop-filter: blur(2px);
+  background:rgba(0,0,0,.35);
+  color:var(--accent);
+  transition:transform .12s ease, background .2s ease;
+}
+.cta:hover{ transform:translateY(-1px); background:rgba(0,0,0,.55); }
+
+/* Invisible hotspot to match the printed MENU on the artwork */
+.hotspot{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:var(--hotspot-bottom);
+  width:var(--hotspot-width);
+  height:var(--hotspot-height);
+  /* debug: uncomment to see the clickable area */
+  /* outline:2px dashed rgba(233,198,139,.6); background:rgba(233,198,139,.1); */
+}
+
+/* Menu viewer page */
+.viewer{
+  min-height:100dvh;
+  display:grid;
+  grid-template-rows:auto 1fr;
+  background:#0b0b0b;
+}
+.toolbar{
+  position:sticky; top:0; z-index:10;
+  display:flex; gap:.5rem; align-items:center; justify-content:space-between;
+  padding:.75rem 1rem;
+  border-bottom:1px solid #222;
+  background:#0e0e0e;
+}
+.toolbar a, .toolbar button{
+  appearance:none; border:1px solid #333; border-radius:10px;
+  background:#141414; color:#eee; padding:.5rem .9rem; text-decoration:none;
+}
+.pages{ width:min(1100px, 96vw); margin:1rem auto 3rem; }
+.page{ margin:0 auto 1.5rem; box-shadow:0 6px 30px rgba(0,0,0,.35); border-radius:8px; overflow:hidden; }
+.page canvas{ display:block; width:100% !important; height:auto !important; }
+.footer-note{ color:#888; text-align:center; padding:2rem 1rem 3rem; font-size:.9rem;}
